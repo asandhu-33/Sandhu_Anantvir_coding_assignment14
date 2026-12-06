@@ -1,0 +1,26 @@
+name: Portfolio quality and Docker
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      CI: 'true'
+      HUSKY: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Check formatting, lint and tests; build CRA
+        run: npm run build
+      - name: Build production image and smoke-test deployment
+        run: |
+          docker compose up --build -d
+          trap 'docker compose down' EXIT
+          curl --retry 12 --retry-connrefused --retry-delay 2 -fsS http://127.0.0.1:5575/ > /tmp/portfolio.html
+          grep -q 'Anantvir Kaur Sandhu' /tmp/portfolio.html
+          test "$(docker exec Sandhu_Anantvir_coding_assignment14 pwd)" = /Sandhu_Anantvir_final_site

@@ -1,0 +1,7 @@
+node_modules
+build
+storybook-static
+.git
+coverage
+*.zip
+.husky/_

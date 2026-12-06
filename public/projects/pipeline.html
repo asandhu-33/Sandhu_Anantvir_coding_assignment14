@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Build quality checks</title>
+    <style>
+      body {
+        font: 16px/1.6 system-ui;
+        max-width: 1000px;
+        margin: 40px auto;
+        padding: 0 20px;
+        background: #f7f8f4;
+        color: #192a25;
+      }
+      a {
+        color: #275c4b;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 20px;
+      }
+      figure {
+        margin: 0;
+        background: white;
+        padding: 12px;
+        border-radius: 12px;
+      }
+      img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 8px;
+      }
+      pre {
+        white-space: pre-wrap;
+        background: #e4eee1;
+        padding: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <a href="../#work">← Portfolio</a>
+    <h1>Build quality checks</h1>
+    <p>
+      Assignment 13 extended UI Garden with formatting, linting, Jest tests, a
+      Husky pre-commit hook and GitHub Actions. The Dockerfile builds the
+      optimized CRA app with Node and serves it using Nginx.
+    </p>
+    <h2>Delivery sequence</h2>
+    <pre>
+npm run format:check
+npm run lint
+npm run test:ci
+npm run build
+docker compose up --build -d</pre>
+    <p>
+      The earlier project uses port 8018; the new portfolio uses port 5575. A
+      failed local hook prevents a commit; a failing CI job is visible in GitHub
+      Actions.
+    </p>
+    <a href="../#library">Try the original components</a>
+  </body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Europe Gallery</title>
+    <style>
+      body {
+        font: 16px/1.6 system-ui;
+        max-width: 1000px;
+        margin: 40px auto;
+        padding: 0 20px;
+        background: #f7f8f4;
+        color: #192a25;
+      }
+      a {
+        color: #275c4b;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 20px;
+      }
+      figure {
+        margin: 0;
+        background: white;
+        padding: 12px;
+        border-radius: 12px;
+      }
+      img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 8px;
+      }
+      pre {
+        white-space: pre-wrap;
+        background: #e4eee1;
+        padding: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <a href="../#work">← Portfolio</a>
+    <h1>Europe Gallery</h1>
+    <p>
+      Static preview of my PHP Assignment 1. The original PHP uses a
+      configuration array and a foreach loop to render four images and
+      photographer links. This production portfolio serves static files, not a
+      PHP runtime.
+    </p>
+    <div class="grid">
+      <figure>
+        <img src="italy.jpg" alt="Italy" />
+        <figcaption>
+          Italy ·
+          <a href="https://unsplash.com/@trancepole">Matthias Schröder</a>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="germany.jpg" alt="Germany" />
+        <figcaption>
+          Germany ·
+          <a href="https://unsplash.com/@maheshkumar_painam"
+            >Maheshkumar Painam</a
+          >
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="switzerland.jpg" alt="Switzerland" />
+        <figcaption>
+          Switzerland ·
+          <a href="https://unsplash.com/@teapowered">Patrick Robert Doyle</a>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="denmark.jpg" alt="Denmark" />
+        <figcaption>
+          Denmark ·
+          <a href="https://unsplash.com/@nickkarvounis">Nick Karvounis</a>
+        </figcaption>
+      </figure>
+    </div>
+  </body>
+</html>

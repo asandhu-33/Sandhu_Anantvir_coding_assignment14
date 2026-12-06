@@ -1,0 +1,7 @@
+services:
+  portfolio:
+    build: .
+    image: sandhu-anantvir-assignment14
+    container_name: Sandhu_Anantvir_coding_assignment14
+    ports:
+      - '127.0.0.1:5575:5575'

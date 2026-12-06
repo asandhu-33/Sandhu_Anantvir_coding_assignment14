@@ -1,0 +1,7 @@
+node_modules/
+build/
+storybook-static/
+coverage/
+.husky/_/
+package-lock.json
+debug-storybook.log
